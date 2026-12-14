@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kevin Daily Routine</title>
+<meta name="description" content="4:30 AM lifting, Push / Pull / Cardio rotation, 10k steps. Daily checklist that saves on your phone.">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Routine">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M55 8 22 56h24l-8 36 40-52H52z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Cpath d='M99 14 40 101h43l-14 65 72-94H93z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Kevin Daily Routine","short_name":"Routine","display":"standalone","background_color":"%230f172a","theme_color":"%230f172a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230f172a%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<style>
+:root{
+  --navy:#0f172a; --navy2:#16233f; --red:#dc2626; --red-soft:#fef2f2;
+  --teal:#0f766e; --teal-soft:#ecfdf5; --gold:#f59e0b;
+  --bg:#f4f6f9; --card:#ffffff; --ink:#16202e; --muted:#667085; --line:#e3e8ef;
+  --radius:18px; --shadow:0 8px 28px rgba(15,23,42,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1120;--card:#141e33;--ink:#eef2f7;--muted:#9aa7ba;--line:#26334d;--red-soft:#2a1620;--teal-soft:#0d2b28;--shadow:0 8px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:env(safe-area-inset-top) 14px calc(92px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto}
+input,textarea{min-width:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15}
+.hero{margin:14px -2px 14px;background:linear-gradient(150deg,var(--navy) 55%,#23365e);color:#fff;border-radius:24px;padding:22px 20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-44px;top:-44px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.5),transparent 68%)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24}
+.hero h1{font-size:34px;letter-spacing:-.02em;margin:6px 0 4px}
+.hero .sub{color:#cbd5e1;font-size:15px;margin:0}
+.hero-grid{display:flex;gap:16px;align-items:center;margin-top:18px;position:relative;z-index:1}
+.ring{width:96px;height:96px;flex:0 0 96px;position:relative}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%;display:block}
+section,header{scroll-margin-top:14px}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.datebar .d{font-weight:800}
+.datebar small{display:block;color:var(--muted);font-weight:600}
+.navbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.navbtn:disabled{opacity:.35}
+.todaybtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 14px}
+.card h2{font-size:20px;letter-spacing:-.01em}
+.card .hint{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.45}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--red-soft);color:var(--red);font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.badge.teal{background:var(--teal-soft);color:var(--teal)}
+.nextup{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(245,158,11,.12),transparent)}
+.nextup .big{font-size:22px;font-weight:900;margin:4px 0}
+.nextup p{margin:0;color:var(--muted)}
+.check{display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:15px 2px;min-height:64px}
+.check:first-of-type{border-top:0}
+.box{flex:0 0 30px;width:30px;height:30px;border-radius:50%;border:2px solid #b8c2d1;display:grid;place-items:center;font-weight:900;color:#fff;margin-top:1px;transition:.15s}
+.check.done .box{background:var(--teal);border-color:var(--teal)}
+.check.done .title{text-decoration:line-through;color:var(--muted)}
+.check.is-next{background:rgba(245,158,11,.09);border-radius:12px;padding-left:8px;padding-right:8px}
+.check .time{font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.check .title{font-size:17px;font-weight:800;margin:1px 0}
+.check .detail{font-size:14px;color:var(--muted);line-height:1.4}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.pill{border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:12px 6px;font-weight:900}
+.pill small{display:block;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill.active small{color:#fbbf24}
+@media (prefers-color-scheme:dark){.pill.active{background:#f59e0b;color:#111827;border-color:#f59e0b}.pill.active small{color:#374151}}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0}
+.toggle-row b{display:block}
+.toggle-row span{color:var(--muted);font-size:13px}
+.switch{flex:0 0 56px;width:56px;height:32px;border-radius:999px;border:0;background:#cbd5e1;position:relative}
+.switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch[aria-checked="true"]{background:var(--teal)}
+.switch[aria-checked="true"]:after{left:28px}
+.ex{border-top:1px solid var(--line);padding:15px 0}
+.ex:first-of-type{border-top:0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ex h3{font-size:17px}
+.ex .last{font-size:12px;color:var(--muted);font-weight:700;text-align:right}
+.ex .cue{color:var(--muted);font-size:13px;margin:3px 0 10px}
+.setrow{display:grid;grid-template-columns:34px 1fr 1fr 44px 34px;gap:7px;align-items:center;margin:7px 0}
+.setrow .n{font-weight:900;color:var(--muted);text-align:center}
+.setrow input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);padding:8px;text-align:center;font-weight:800;font-size:16px}
+.setrow input:focus{outline:2px solid var(--gold);border-color:transparent}
+.setdone{width:44px;height:46px;border-radius:11px;border:1.5px solid var(--line);background:transparent;font-weight:900;color:var(--muted)}
+.setdone.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.del{border:0;background:transparent;color:var(--muted);font-size:19px;height:44px}
+.addset{border:1.5px dashed #b8c2d1;background:transparent;border-radius:11px;padding:10px 14px;font-weight:800;color:var(--muted)}
+.labels{display:grid;grid-template-columns:34px 1fr 1fr 44px 34px;gap:7px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center}
+.primary{width:100%;border:0;border-radius:15px;background:var(--red);color:#fff;padding:16px;font-size:17px;font-weight:900;margin-top:14px}
+.primary:disabled{background:var(--teal)}
+.secondary{border:1.5px solid var(--line);background:transparent;border-radius:13px;padding:12px 14px;font-weight:850}
+.timer{text-align:center;background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.timer .clock{font-size:46px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timer .lab{color:#fbbf24;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.timer-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.timer-btns button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 15px;font-weight:850;min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.seg button{border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:14px 8px;font-weight:900}
+.seg button small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.seg button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg button.active small{color:#d1fae5}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#22c55e);border-radius:999px;transition:width .3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:13px;font-size:16px}
+.field textarea{min-height:84px;resize:vertical}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:24px;font-weight:900}
+.stepper b{font-size:26px;min-width:44px;text-align:center}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 13px;font-weight:800}
+.energy{display:flex;gap:8px}
+.energy button{flex:1;height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:900}
+.energy button.on{background:var(--gold);border-color:var(--gold);color:#111827}
+.history{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.hday{border:1.5px solid var(--line);background:transparent;border-radius:13px;padding:9px 2px;text-align:center;min-height:66px}
+.hday small{display:block;color:var(--muted);font-weight:800;font-size:10px;text-transform:uppercase}
+.hday b{display:block;font-size:16px;margin:2px 0}
+.hday span{font-size:11px;font-weight:800;color:var(--muted)}
+.hday.full{border-color:var(--teal);background:var(--teal-soft)}
+.hday.viewing{outline:2px solid var(--gold)}
+details{border-top:1px solid var(--line);padding:13px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:900;cursor:pointer;padding:4px 0}
+details p,details li{color:var(--muted);line-height:1.55;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px}
+td{border-bottom:1px solid var(--line);padding:9px;vertical-align:top}
+td:first-child{font-weight:800;white-space:nowrap}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(680px,calc(100% - 20px));background:rgba(15,23,42,.96);border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:20;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.bottomnav a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:11px;font-weight:850;padding:8px 2px;border-radius:13px}
+.bottomnav a b{display:block;font-size:19px;line-height:1.1;color:#fff}
+.saved{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:13px 18px;border-radius:999px;font-weight:850;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+/* iPhone 17 priority: 402 x 874 pt viewport, Dynamic Island, home-screen standalone */
+@media(max-width:430px){
+  body{padding-left:12px;padding-right:12px}
+  .hero{margin-top:10px;padding:18px 16px 15px;border-radius:22px}
+  .hero h1{font-size:28px}
+  .hero .sub{font-size:14px}
+  .hero-grid{gap:12px;margin-top:14px;align-items:center}
+  .ring{width:78px;height:78px;flex-basis:78px}
+  .ring .pct{font-size:19px}
+  .hero-stats{gap:8px}
+  .stat{padding:8px 10px;border-radius:12px}
+  .stat b{font-size:17px}
+  .stat span{font-size:10px}
+  .card{padding:15px 14px;border-radius:17px}
+  .card h2{font-size:19px}
+  .check{padding:13px 2px;min-height:60px;gap:11px}
+  .check .title{font-size:16px}
+  .datebar{gap:6px}
+  .todaybtn{padding:9px 11px}
+  .grid2{grid-template-columns:1fr}
+  .history{grid-template-columns:repeat(7,1fr);gap:5px}
+  .hday{min-height:58px;padding:7px 1px}
+  .hday span{display:none}
+  table{font-size:13px}
+  th,td{padding:8px 7px}
+  td:first-child{white-space:normal}
+  .timer .clock{font-size:42px}
+  .bottomnav{width:calc(100% - 16px)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="today">
+    <div class="eyebrow">4:30 AM Club · Push / Pull / Cardio</div>
+    <h1 id="heroTitle">Today</h1>
+    <p class="sub" id="heroSub"></p>
+    <div class="hero-grid">
+      <div class="ring" aria-label="Day progress">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="41" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/>
+          <circle id="ringArc" cx="48" cy="48" r="41" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-dasharray="257.6" stroke-dashoffset="257.6"/>
+        </svg>
+        <div class="pct" id="ringPct">0%</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="statStreak">0</b><span>Day streak</span></div>
+        <div class="stat"><b id="statSteps">0</b><span>Steps / 10k</span></div>
+        <div class="stat"><b id="statDone">0/8</b><span>Checks done</span></div>
+        <div class="stat"><b id="statNext">—</b><span>Up next</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="datebar">
+    <button class="navbtn" id="prevDay" aria-label="Previous day">‹</button>
+    <div style="text-align:center"><span class="d" id="dateLabel"></span><small id="dateHint"></small></div>
+    <button class="todaybtn" id="goToday">Today</button>
+    <button class="navbtn" id="nextDay" aria-label="Next day">›</button>
+  </div>
+
+  <section class="card nextup" id="nextCard">
+    <span class="badge">Up next</span>
+    <div class="big" id="nextTitle">—</div>
+    <p id="nextDetail"></p>
+  </section>
+
+  <section class="card" aria-label="Daily checklist">
+    <div class="section-head">
+      <div><h2>Run the day</h2><p class="hint">Tap each block as you finish it. Everything saves on this phone automatically.</p></div>
+      <span class="badge teal" id="checkBadge">0%</span>
+    </div>
+    <div id="checklist"></div>
+  </section>
+
+  <section class="card" id="workout">
+    <div class="section-head">
+      <div><h2 id="workoutTitle">Morning workout</h2><p class="hint" id="workoutHint"></p></div>
+      <span class="badge">4:45–5:30 AM</span>
+    </div>
+    <div class="pills" id="rotationPills" role="group" aria-label="Rotation day"></div>
+    <div class="toggle-row">
+      <div><b>Weighted side crunches today?</b><span>Every other morning · 50 per side, 100 total</span></div>
+      <button class="switch" id="obliqueToggle" role="switch" aria-checked="true" aria-label="Side crunches due today"></button>
+    </div>
+    <div id="exercises"></div>
+
+    <div class="timer" aria-label="Timers">
+      <div class="lab" id="timerLabel">Rest timer</div>
+      <div class="clock" id="timerClock">1:30</div>
+      <div class="timer-btns">
+        <button data-timer="60">Rest 1:00</button>
+        <button data-timer="90">Rest 1:30</button>
+        <button data-timer="120">Rest 2:00</button>
+        <button data-timer="2700">Session 45:00</button>
+        <button id="timerPause">Pause</button>
+        <button id="timerReset">Reset</button>
+        <button id="wakeBtn">Keep screen on</button>
+      </div>
+    </div>
+    <button class="primary" id="finishBtn">Finish workout → advance rotation</button>
+    <p class="hint" id="finishHint" style="text-align:center"></p>
+  </section>
+
+  <section class="card" id="cardio">
+    <div class="section-head">
+      <div><h2>Afternoon cardio</h2><p class="hint">Around 4:00 PM. Tight calves, knees or hips? Take the walk instead of the StairMaster.</p></div>
+      <span class="badge teal">10k+ steps</span>
+    </div>
+    <div class="seg" id="cardioSeg">
+      <button data-cardio="stairs">StairMaster<small>1 hour</small></button>
+      <button data-cardio="walk">Power walk<small>3 miles</small></button>
+    </div>
+    <div class="field">
+      <label for="stepsInput">Steps today</label>
+      <input id="stepsInput" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+    </div>
+    <div class="bar"><i id="stepsBar" style="width:0%"></i></div>
+    <p class="hint" id="stepsHint"></p>
+    <div class="quick">
+      <button data-steps="1000">+1,000</button>
+      <button data-steps="3000">+3,000</button>
+      <button data-steps="6000">+6,000</button>
+      <button id="stepsGoalBtn">Hit 10,000</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Fuel and recovery">
+    <h2>Fuel &amp; recovery</h2>
+    <p class="hint">Breakfast: 2 eggs, potatoes, coffee. Midday is light on purpose. Dinner is high-protein with carbs.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="field">
+        <label>Water glasses</label>
+        <div class="stepper">
+          <button id="waterMinus" aria-label="Less water">−</button><b id="waterVal">0</b><button id="waterPlus" aria-label="More water">+</button>
+        </div>
+        <p class="hint" id="waterHint"></p>
+      </div>
+      <div class="field">
+        <label for="weightInput">Morning weight (lb)</label>
+        <input id="weightInput" type="number" inputmode="decimal" step="0.1" placeholder="Optional">
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label>Energy today</label>
+      <div class="energy" id="energyRow">
+        <button data-energy="1">1</button><button data-energy="2">2</button><button data-energy="3">3</button><button data-energy="4">4</button><button data-energy="5">5</button>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label for="notesInput">Notes</label>
+      <textarea id="notesInput" placeholder="Soreness, sleep, bench felt heavy, swap StairMaster tomorrow..."></textarea>
+    </div>
+  </section>
+
+  <section class="card" id="history">
+    <div class="section-head">
+      <div><h2>Last 14 days</h2><p class="hint">Tap a day to view or fix it. A day counts toward the streak at 70%+.</p></div>
+      <span class="badge teal" id="streakBadge">0 streak</span>
+    </div>
+    <div class="history" id="historyGrid"></div>
+    <div class="quick" style="margin-top:16px">
+      <button id="copyBtn">Copy today summary</button>
+      <button id="exportBtn">Export backup</button>
+      <button id="importBtn">Import backup</button>
+      <button id="resetBtn">Reset this day</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <section class="card" id="reference">
+    <h2>Reference</h2>
+    <details open>
+      <summary>Full daily schedule</summary>
+      <table>
+        <tr><th>Time</th><th>Block</th></tr>
+        <tr><td>4:30 AM</td><td><b>Wake up &amp; prep.</b> Pre-workout and hydrate immediately.</td></tr>
+        <tr><td>4:45–5:30</td><td><b>Morning gym.</b> Current rotation day + side crunches every other AM.</td></tr>
+        <tr><td>5:30–6:15</td><td><b>Shower &amp; commute</b> to work.</td></tr>
+        <tr><td>Morning</td><td><b>Breakfast at work:</b> 2 eggs, potatoes, 1 cup of coffee.</td></tr>
+        <tr><td>Midday</td><td><b>Light fuel, optional:</b> protein shake or peanut butter sandwich. No heavy lunch.</td></tr>
+        <tr><td>~4:00 PM</td><td><b>Afternoon cardio:</b> 1 hour StairMaster OR 3-mile power walk. 10,000+ steps.</td></tr>
+        <tr><td>~5:15 PM</td><td><b>Shower &amp; dinner:</b> high-protein recovery dinner with carbs.</td></tr>
+        <tr><td>Evening</td><td><b>Wind down,</b> chill / Fortnite. Lights out 9:00–9:30 PM.</td></tr>
+      </table>
+    </details>
+    <details>
+      <summary>3-day rotation</summary>
+      <table>
+        <tr><th>Day</th><th>Exercises</th></tr>
+        <tr><td>1 · Push</td><td>Heavy Bench Press, Tricep Overhead Pull, Lateral Raises, Front Press</td></tr>
+        <tr><td>2 · Pull</td><td>High Row, Shrugs, Preacher Curls, Hammer Curls</td></tr>
+        <tr><td>3 · Cardio</td><td>3-Mile Run, Leg Raises</td></tr>
+        <tr><td>Every other AM</td><td>Weighted Side Crunches, 50 per side</td></tr>
+      </table>
+      <p>Recycle Day 1 → 2 → 3 continuously. No scheduled rest days unless fatigue or soreness says otherwise.</p>
+    </details>
+    <details>
+      <summary>Execution notes</summary>
+      <ul>
+        <li><b>45-minute pacing:</b> crisp rests, superset accessories (lateral raises + tricep overhead pull, shrugs + hammer curls) so heavy compounds finish on time.</li>
+        <li><b>Lower-body load:</b> running every third morning plus daily afternoon cardio adds up. Swap StairMaster for the power walk when calves, knees or hips feel tight.</li>
+        <li><b>Two-a-day fueling:</b> on heavy lift or run mornings, actually take the midday shake or PB sandwich. It protects the afternoon session and tomorrow's strength.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Save this to your home screen</summary>
+      <p><b>iPhone:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>. It opens full-screen like an app.</p>
+      <p><b>Android:</b> open in Chrome, tap the ⋮ menu, then <b>Add to Home screen / Install app</b>.</p>
+      <p>Your checks, sets, steps and history live in this browser's local storage on this phone. They survive closing the app, but clearing Safari/Chrome site data wipes them, so export a backup now and then. Always open it from the same home-screen icon so you land on the same saved data.</p>
+    </details>
+  </section>
+
+  <p class="saved" id="savedLine">Saved on this phone</p>
+</div>
+
+<nav class="bottomnav" aria-label="Sections">
+  <a href="#today"><b>◎</b>Today</a>
+  <a href="#workout"><b>▲</b>Workout</a>
+  <a href="#cardio"><b>●</b>Cardio</a>
+  <a href="#history"><b>▦</b>History</a>
+  <a href="#reference"><b>≡</b>Reference</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "kevin-daily-routine-v1";
+const ROTATIONS = [
+  {id:"push", day:"Day 1", name:"Push", tag:"Heavy bench first, then chase the pump.",
+   superset:"Superset Lateral Raises with Tricep Overhead Pull to stay inside 45 minutes.",
+   exercises:[
+     {name:"Heavy Bench Press", cue:"Heavy top sets. Full rest here, speed everywhere else.", a:"Weight", b:"Reps"},
+     {name:"Tricep Overhead Pull", cue:"Stretch at the bottom, lock out hard.", a:"Weight", b:"Reps"},
+     {name:"Lateral Raises", cue:"Lead with elbows, stop at shoulder height.", a:"Weight", b:"Reps"},
+     {name:"Front Press", cue:"Brace, press straight, no leg drive.", a:"Weight", b:"Reps"}]},
+  {id:"pull", day:"Day 2", name:"Pull", tag:"Rows heavy, arms finished properly.",
+   superset:"Superset Shrugs with Hammer Curls to stay inside 45 minutes.",
+   exercises:[
+     {name:"High Row", cue:"Chest tall, pull to the upper ribs.", a:"Weight", b:"Reps"},
+     {name:"Shrugs", cue:"Straight up, pause at the top.", a:"Weight", b:"Reps"},
+     {name:"Preacher Curls", cue:"Full stretch, no swinging off the pad.", a:"Weight", b:"Reps"},
+     {name:"Hammer Curls", cue:"Neutral grip, control the negative.", a:"Weight", b:"Reps"}]},
+  {id:"cardio", day:"Day 3", name:"Cardio & Core", tag:"3 miles, then core. Earn the afternoon walk being easy.",
+   superset:"If legs feel beat up, keep the run honest but easy and take the power walk later.",
+   exercises:[
+     {name:"3-Mile Run", cue:"Log distance and time. Steady beats heroic.", a:"Miles", b:"Minutes"},
+     {name:"Leg Raises", cue:"No swinging. Curl the pelvis at the top.", a:"Weight", b:"Reps"}]}
+];
+const OBLIQUE = {name:"Weighted Side Crunches", cue:"50 reps per side, 100 total. Log each side as a set.", a:"Weight", b:"Reps/side"};
+
+function pad(n){return String(n).padStart(2,"0")}
+function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parseKey(k){const p=k.split("-").map(Number);return new Date(p[0],p[1]-1,p[2],12)}
+function addDays(k,n){const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d)}
+function fmtDate(k){return parseKey(k).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+let state;
+try{ state = JSON.parse(localStorage.getItem(KEY)) || null; }catch(e){ state = null; }
+if(!state || typeof state!=="object") state = {rotation:0, obliqueDue:true, days:{}};
+if(!state.days) state.days = {};
+let viewKey = keyOf(new Date());
+
+function blankDay(){
+  return {rotation:state.rotation||0, obliqueDue:state.obliqueDue!==false, checks:{}, sets:{},
+    cardioChoice:"stairs", steps:0, water:0, weight:"", energy:0, notes:"", advanced:false, celebrated:false};
+}
+function day(k){
+  k = k || viewKey;
+  if(!state.days[k]) state.days[k] = blankDay();
+  const d = state.days[k];
+  if(!d.checks) d.checks={}; if(!d.sets) d.sets={};
+  return d;
+}
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(state));
+    document.getElementById("savedLine").textContent =
+      "Saved on this phone · " + new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  }catch(e){
+    document.getElementById("savedLine").textContent = "Could not save. Storage may be full or blocked.";
+  }
+}
+function buzz(ms){ if(navigator.vibrate) navigator.vibrate(ms||18); }
+let toastT;
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+function checklist(d){
+  const r = ROTATIONS[d.rotation];
+  return [
+    {id:"wake", time:"4:30 AM", hour:4.5, title:"Wake up & prep", detail:"Pre-workout and hydrate immediately."},
+    {id:"gym", time:"4:45–5:30 AM", hour:4.75, title:"Morning gym · "+r.name,
+     detail:r.exercises.map(e=>e.name).join(", ") + (d.obliqueDue ? " + side crunches 50/side." : ". No side crunches today.")},
+    {id:"commute", time:"5:30–6:15 AM", hour:5.5, title:"Shower & commute", detail:"Post-gym shower, leave for work."},
+    {id:"breakfast", time:"Morning", hour:7, title:"Breakfast at work", detail:"2 eggs, potatoes, 1 cup of coffee."},
+    {id:"midday", time:"Midday", hour:12, optional:true, title:"Light fuel (optional)", detail:"Protein shake or peanut butter sandwich if hungry. No heavy lunch."},
+    {id:"cardio", time:"~4:00 PM", hour:16, title:"Afternoon cardio",
+     detail:(d.cardioChoice==="walk" ? "3-mile power walk" : "1 hour StairMaster") + " · reach 10,000+ steps."},
+    {id:"dinner", time:"~5:15 PM", hour:17.25, title:"Shower & dinner", detail:"High-protein recovery dinner with carbs."},
+    {id:"winddown", time:"Evening", hour:19, title:"Wind down", detail:"Chill / Fortnite. Protect tomorrow's 4:30."},
+    {id:"lights", time:"9:00–9:30 PM", hour:21, title:"Lights out", detail:"In bed by 9:30 at the latest."}
+  ];
+}
+function progress(d){
+  const items = checklist(d).filter(i=>!i.optional);
+  const done = items.filter(i=>d.checks[i.id]).length;
+  return {done, total:items.length, pct: items.length ? Math.round(done/items.length*100) : 0};
+}
+function streak(){
+  let s=0, k=keyOf(new Date());
+  const todayD = state.days[k];
+  if(!todayD || progress(todayD).pct < 70) k = addDays(k,-1);
+  while(state.days[k] && progress(state.days[k]).pct >= 70){ s++; k = addDays(k,-1); }
+  return s;
+}
+function lastPerformance(name, beforeKey){
+  const keys = Object.keys(state.days).filter(k=>k<beforeKey).sort().reverse();
+  for(const k of keys){
+    const sets = (state.days[k].sets||{})[name];
+    if(sets && sets.length){
+      const done = sets.filter(s=>s.done);
+      const use = done.length ? done : sets;
+      return use.map(s=>(s.a||"—")+"×"+(s.b||"—")).join(", ");
+    }
+  }
+  return "";
+}
+
+function render(){
+  const d = day(), r = ROTATIONS[d.rotation], p = progress(d);
+  const todayKey = keyOf(new Date()), isToday = viewKey===todayKey;
+  document.getElementById("heroTitle").textContent = isToday ? "Today is "+r.name : r.name;
+  document.getElementById("heroSub").textContent =
+    fmtDate(viewKey)+" · "+r.day+" of 3 · "+r.tag+(d.obliqueDue?" Side crunches due.":" No side crunches today.");
+  document.getElementById("ringPct").textContent = p.pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset = String(257.6*(1-p.pct/100));
+  document.getElementById("statStreak").textContent = streak();
+  document.getElementById("statSteps").textContent = Number(d.steps||0).toLocaleString();
+  document.getElementById("statDone").textContent = p.done+"/"+p.total;
+  document.getElementById("checkBadge").textContent = p.pct+"%";
+  document.getElementById("streakBadge").textContent = streak()+" day streak";
+  document.getElementById("dateLabel").textContent = isToday ? "Today" : fmtDate(viewKey);
+  document.getElementById("dateHint").textContent = isToday ? fmtDate(viewKey) : "Viewing a past day";
+  document.getElementById("nextDay").disabled = viewKey >= todayKey;
+
+  const items = checklist(d);
+  const next = items.find(i=>!d.checks[i.id] && !i.optional) || items.find(i=>!d.checks[i.id]);
+  document.getElementById("statNext").textContent = next ? next.time.replace(" AM","").replace(" PM","") : "Done";
+  document.getElementById("nextTitle").textContent = next ? next.time+" · "+next.title : "Day complete. Lights out earned.";
+  document.getElementById("nextDetail").textContent = next ? next.detail :
+    "Every block checked. Tomorrow is "+ROTATIONS[(d.rotation+1)%3].name+".";
+  document.getElementById("nextCard").style.display = "";
+
+  document.getElementById("checklist").innerHTML = items.map(i=>{
+    const done = !!d.checks[i.id];
+    return '<button class="check'+(done?" done":"")+(next&&next.id===i.id?" is-next":"")+'" data-check="'+i.id+'" aria-pressed="'+done+'">'+
+      '<span class="box">'+(done?"✓":"")+'</span><span>'+
+      '<span class="time">'+esc(i.time)+(i.optional?" · optional":"")+'</span>'+
+      '<span class="title" style="display:block">'+esc(i.title)+'</span>'+
+      '<span class="detail" style="display:block">'+esc(i.detail)+'</span></span></button>';
+  }).join("");
+
+  document.getElementById("workoutTitle").textContent = r.day+" · "+r.name;
+  document.getElementById("workoutHint").textContent = r.superset+" Next up after this: "+ROTATIONS[(d.rotation+1)%3].name+".";
+  document.getElementById("rotationPills").innerHTML = ROTATIONS.map((x,i)=>
+    '<button class="pill'+(i===d.rotation?" active":"")+'" data-rotation="'+i+'" '+(d.advanced?"disabled":"")+'>'+x.name+'<small>'+x.day+'</small></button>').join("");
+  const ob = document.getElementById("obliqueToggle");
+  ob.setAttribute("aria-checked", d.obliqueDue ? "true" : "false");
+
+  const exList = r.exercises.concat(d.obliqueDue ? [OBLIQUE] : []);
+  document.getElementById("exercises").innerHTML = exList.map(ex=>{
+    const sets = d.sets[ex.name] || [];
+    const last = lastPerformance(ex.name, viewKey);
+    const rows = sets.map((s,i)=>
+      '<div class="setrow"><span class="n">'+(i+1)+'</span>'+
+      '<input inputmode="decimal" placeholder="'+esc(ex.a)+'" value="'+esc(s.a)+'" data-set="'+esc(ex.name)+'" data-i="'+i+'" data-f="a" aria-label="'+esc(ex.name)+' set '+(i+1)+' '+esc(ex.a)+'">'+
+      '<input inputmode="decimal" placeholder="'+esc(ex.b)+'" value="'+esc(s.b)+'" data-set="'+esc(ex.name)+'" data-i="'+i+'" data-f="b" aria-label="'+esc(ex.name)+' set '+(i+1)+' '+esc(ex.b)+'">'+
+      '<button class="setdone'+(s.done?" on":"")+'" data-setdone="'+esc(ex.name)+'" data-i="'+i+'" aria-label="Mark set done">✓</button>'+
+      '<button class="del" data-setdel="'+esc(ex.name)+'" data-i="'+i+'" aria-label="Delete set">×</button></div>').join("");
+    return '<div class="ex"><div class="ex-head"><h3>'+esc(ex.name)+'</h3>'+
+      (last?'<span class="last">Last: '+esc(last)+'</span>':'')+'</div>'+
+      '<p class="cue">'+esc(ex.cue)+'</p>'+
+      (sets.length?'<div class="labels"><span>Set</span><span>'+esc(ex.a)+'</span><span>'+esc(ex.b)+'</span><span>Done</span><span></span></div>':'')+
+      rows+'<button class="addset" data-addset="'+esc(ex.name)+'">+ Add set</button></div>';
+  }).join("");
+
+  const fb = document.getElementById("finishBtn");
+  if(d.advanced){
+    fb.disabled = true;
+    fb.textContent = "Workout finished · tomorrow is "+ROTATIONS[(d.rotation+1)%3].name;
+    document.getElementById("finishHint").textContent = "Rotation already advanced. Side crunches "+(d.obliqueDue?"off":"on")+" tomorrow.";
+  }else{
+    fb.disabled = false;
+    fb.textContent = isToday ? "Finish workout → advance to "+ROTATIONS[(d.rotation+1)%3].name : "Mark workout done";
+    document.getElementById("finishHint").textContent = "Checks the gym block and sets up tomorrow. Sets stay saved either way.";
+  }
+
+  document.querySelectorAll("#cardioSeg button").forEach(b=>b.classList.toggle("active", b.dataset.cardio===d.cardioChoice));
+  const stepsEl = document.getElementById("stepsInput");
+  if(document.activeElement !== stepsEl) stepsEl.value = d.steps || "";
+  const sp = Math.min(100, Math.round((Number(d.steps)||0)/10000*100));
+  document.getElementById("stepsBar").style.width = sp+"%";
+  document.getElementById("stepsHint").textContent =
+    (Number(d.steps)||0) >= 10000 ? "10k hit. Cardio block earned." :
+    Number(d.steps||0).toLocaleString()+" of 10,000 steps · "+(10000-(Number(d.steps)||0)).toLocaleString()+" to go.";
+  document.getElementById("waterVal").textContent = d.water||0;
+  document.getElementById("waterHint").textContent = (d.water||0) >= 8 ? "Hydration handled." : "Aim for 8 glasses across the day.";
+  const wEl = document.getElementById("weightInput");
+  if(document.activeElement !== wEl) wEl.value = d.weight || "";
+  document.querySelectorAll("#energyRow button").forEach(b=>b.classList.toggle("on", Number(b.dataset.energy)===Number(d.energy)));
+  const nEl = document.getElementById("notesInput");
+  if(document.activeElement !== nEl) nEl.value = d.notes || "";
+
+  const today = keyOf(new Date());
+  let hist = "";
+  for(let i=13;i>=0;i--){
+    const k = addDays(today,-i), hd = state.days[k];
+    const hp = hd ? progress(hd) : {pct:0};
+    const dt = parseKey(k);
+    hist += '<button class="hday'+(hp.pct>=70?" full":"")+(k===viewKey?" viewing":"")+'" data-history="'+k+'">'+
+      '<small>'+dt.toLocaleDateString(undefined,{weekday:"narrow"})+'</small><b>'+dt.getDate()+'</b>'+
+      '<span>'+(hd?ROTATIONS[hd.rotation].name.split(" ")[0]+" · "+hp.pct+"%":"—")+'</span></button>';
+  }
+  document.getElementById("historyGrid").innerHTML = hist;
+}
+
+/* Events (delegated, so re-renders never lose handlers) */
+document.addEventListener("click", e=>{
+  const d = day();
+  const check = e.target.closest("[data-check]");
+  if(check){
+    const id = check.dataset.check;
+    d.checks[id] = !d.checks[id];
+    if(id==="cardio" && d.checks[id] && (Number(d.steps)||0) < 10000 && d.cardioChoice==="stairs"){
+      /* leave steps as entered; checking cardio does not invent steps */
+    }
+    save(); buzz(); render(); maybeCelebrate(); return;
+  }
+  const rot = e.target.closest("[data-rotation]");
+  if(rot && !d.advanced){
+    d.rotation = Number(rot.dataset.rotation);
+    if(viewKey===keyOf(new Date())) state.rotation = d.rotation;
+    save(); buzz(); render(); toast("Rotation set to "+ROTATIONS[d.rotation].name); return;
+  }
+  const add = e.target.closest("[data-addset]");
+  if(add){
+    const name = add.dataset.addset;
+    if(!d.sets[name]) d.sets[name]=[];
+    const prev = d.sets[name][d.sets[name].length-1];
+    d.sets[name].push({a:prev?prev.a:"", b:prev?prev.b:"", done:false});
+    save(); render();
+    const inputs = document.querySelectorAll('input[data-set="'+CSS.escape(name)+'"][data-f="a"]');
+    const lastIn = inputs[inputs.length-1]; if(lastIn) lastIn.focus();
+    return;
+  }
+  const sd = e.target.closest("[data-setdone]");
+  if(sd){
+    const s = d.sets[sd.dataset.setdone][Number(sd.dataset.i)];
+    s.done = !s.done; save(); buzz(); render(); return;
+  }
+  const del = e.target.closest("[data-setdel]");
+  if(del){
+    d.sets[del.dataset.setdel].splice(Number(del.dataset.i),1);
+    save(); render(); return;
+  }
+  const cardio = e.target.closest("[data-cardio]");
+  if(cardio){ d.cardioChoice = cardio.dataset.cardio; save(); buzz(); render(); return; }
+  const addSteps = e.target.closest("[data-steps]");
+  if(addSteps){
+    d.steps = (Number(d.steps)||0) + Number(addSteps.dataset.steps);
+    if(d.steps>=10000) d.checks.cardio = true;
+    save(); buzz(); render(); maybeCelebrate(); return;
+  }
+  const energy = e.target.closest("[data-energy]");
+  if(energy){ d.energy = Number(energy.dataset.energy); save(); buzz(); render(); return; }
+  const hist = e.target.closest("[data-history]");
+  if(hist){ viewKey = hist.dataset.history; day(); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const timerBtn = e.target.closest("[data-timer]");
+  if(timerBtn){ startTimer(Number(timerBtn.dataset.timer)); return; }
+});
+document.addEventListener("input", e=>{
+  const d = day(), t = e.target;
+  if(t.matches("input[data-set]")){
+    const s = d.sets[t.dataset.set][Number(t.dataset.i)];
+    s[t.dataset.f] = t.value; save(); return;
+  }
+  if(t.id==="stepsInput"){
+    d.steps = Math.max(0, Number(t.value)||0);
+    if(d.steps>=10000) d.checks.cardio = true;
+    save(); render(); return;
+  }
+  if(t.id==="weightInput"){ d.weight = t.value; save(); return; }
+  if(t.id==="notesInput"){ d.notes = t.value; save(); return; }
+});
+
+document.getElementById("obliqueToggle").addEventListener("click", ()=>{
+  const d=day(); if(d.advanced){ toast("Already advanced for tomorrow"); return; }
+  d.obliqueDue = !d.obliqueDue;
+  if(viewKey===keyOf(new Date())) state.obliqueDue = d.obliqueDue;
+  save(); buzz(); render();
+});
+document.getElementById("finishBtn").addEventListener("click", ()=>{
+  const d=day();
+  d.checks.gym = true;
+  if(viewKey===keyOf(new Date()) && !d.advanced){
+    d.advanced = true;
+    state.rotation = (d.rotation+1)%3;
+    state.obliqueDue = !d.obliqueDue;
+    toast("Done. Tomorrow: "+ROTATIONS[state.rotation].name+(state.obliqueDue?" + side crunches":""));
+  }else{
+    toast("Workout marked done");
+  }
+  save(); buzz(60); render(); maybeCelebrate();
+});
+document.getElementById("waterPlus").addEventListener("click", ()=>{const d=day();d.water=(d.water||0)+1;save();buzz();render();});
+document.getElementById("waterMinus").addEventListener("click", ()=>{const d=day();d.water=Math.max(0,(d.water||0)-1);save();render();});
+document.getElementById("stepsGoalBtn").addEventListener("click", ()=>{
+  const d=day(); d.steps=10000; d.checks.cardio=true; save(); buzz(40); render(); maybeCelebrate();
+});
+document.getElementById("prevDay").addEventListener("click", ()=>{viewKey=addDays(viewKey,-1);day();save();render();});
+document.getElementById("nextDay").addEventListener("click", ()=>{
+  const t=keyOf(new Date()); if(viewKey<t){viewKey=addDays(viewKey,1);day();save();render();}
+});
+document.getElementById("goToday").addEventListener("click", ()=>{viewKey=keyOf(new Date());day();save();render();window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("Reset "+fmtDate(viewKey)+"? Checks, sets, steps and notes for this day will be cleared.")) return;
+  const old = day();
+  state.days[viewKey] = Object.assign(blankDay(), {rotation:old.rotation, obliqueDue:old.obliqueDue});
+  save(); render(); toast("Day reset");
+});
+document.getElementById("copyBtn").addEventListener("click", async ()=>{
+  const d=day(), r=ROTATIONS[d.rotation], p=progress(d);
+  const lines=[fmtDate(viewKey)+" · "+r.name+" ("+r.day+") · "+p.pct+"% ("+p.done+"/"+p.total+")",
+    "Steps: "+Number(d.steps||0).toLocaleString()+" · Cardio: "+(d.cardioChoice==="walk"?"3-mile power walk":"1h StairMaster"),
+    "Water: "+(d.water||0)+" glasses"+(d.weight?" · Weight: "+d.weight+" lb":"")+(d.energy?" · Energy: "+d.energy+"/5":"")];
+  Object.keys(d.sets).forEach(name=>{
+    if(d.sets[name].length) lines.push(name+": "+d.sets[name].map(s=>(s.a||"—")+"×"+(s.b||"—")+(s.done?" ✓":"")).join(", "));
+  });
+  if(d.notes) lines.push("Notes: "+d.notes);
+  try{ await navigator.clipboard.writeText(lines.join("\n")); toast("Summary copied"); }
+  catch(e){ prompt("Copy your summary:", lines.join("\n")); }
+});
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="kevin-routine-backup-"+keyOf(new Date())+".json";
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("Backup exported");
+});
+document.getElementById("importBtn").addEventListener("click", ()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data || typeof data!=="object" || !data.days) throw new Error("bad file");
+      if(!confirm("Replace current saved data with this backup?")) return;
+      state=data; viewKey=keyOf(new Date()); day(); save(); render(); toast("Backup imported");
+    }catch(err){ alert("That file is not a valid routine backup."); }
+  };
+  reader.readAsText(f); e.target.value="";
+});
+
+function maybeCelebrate(){
+  const d=day(), p=progress(d);
+  if(p.pct===100 && !d.celebrated){
+    d.celebrated=true; save();
+    const wrap=document.createElement("div"); wrap.className="confetti";
+    const colors=["#f59e0b","#dc2626","#0f766e","#2563eb","#ffffff"];
+    for(let i=0;i<70;i++){
+      const bit=document.createElement("i");
+      bit.style.left=(Math.random()*100)+"vw";
+      bit.style.background=colors[i%colors.length];
+      bit.style.animationDelay=(Math.random()*0.5)+"s";
+      wrap.appendChild(bit);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(()=>wrap.remove(),3400);
+    buzz([60,40,60]); toast("Full day. 4:30 club stays undefeated.");
+    render();
+  }
+}
+
+/* Timer */
+let timerLeft=90, timerTotal=90, timerInt=null, timerRunning=false;
+function drawTimer(){
+  const m=Math.floor(timerLeft/60), s=timerLeft%60;
+  document.getElementById("timerClock").textContent=m+":"+pad(s);
+  document.getElementById("timerPause").textContent=timerRunning?"Pause":"Resume";
+}
+function beep(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.22,0.44].forEach(off=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.18,ctx.currentTime+off);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+off+0.18);
+      o.start(ctx.currentTime+off); o.stop(ctx.currentTime+off+0.2);
+    });
+  }catch(e){}
+  buzz([120,60,120]);
+}
+function startTimer(sec){
+  timerLeft=sec; timerTotal=sec; timerRunning=true;
+  document.getElementById("timerLabel").textContent = sec>=1800 ? "Session timer · out by 5:30" : "Rest timer";
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    if(!timerRunning) return;
+    timerLeft--;
+    if(timerLeft<=0){ timerLeft=0; timerRunning=false; clearInterval(timerInt); beep(); toast("Time. Next set."); }
+    drawTimer();
+  },1000);
+  drawTimer(); buzz();
+}
+document.getElementById("timerPause").addEventListener("click", ()=>{
+  if(timerLeft<=0){ startTimer(timerTotal); return; }
+  timerRunning=!timerRunning; drawTimer();
+});
+document.getElementById("timerReset").addEventListener("click", ()=>{
+  clearInterval(timerInt); timerRunning=false; timerLeft=timerTotal; drawTimer();
+});
+let wakeLock=null;
+document.getElementById("wakeBtn").addEventListener("click", async e=>{
+  try{
+    if(wakeLock){ await wakeLock.release(); wakeLock=null; e.target.textContent="Keep screen on"; toast("Screen lock back to normal"); }
+    else{
+      wakeLock=await navigator.wakeLock.request("screen");
+      e.target.textContent="Screen staying on ✓"; toast("Screen will stay on for the workout");
+      wakeLock.addEventListener("release",()=>{wakeLock=null;e.target.textContent="Keep screen on";});
+    }
+  }catch(err){ toast("Keep-screen-on is not available here"); }
+});
+
+/* Roll over to a fresh day if the app stays open past midnight */
+let lastSeenDay=keyOf(new Date());
+setInterval(()=>{
+  const now=keyOf(new Date());
+  if(now!==lastSeenDay){
+    const wasViewingToday = viewKey===lastSeenDay;
+    lastSeenDay=now;
+    if(wasViewingToday) viewKey=now;
+    day(); save(); render();
+  }
+},60000);
+
+day(); save(); render(); drawTimer();
+</script>
+</body>
+</html>
